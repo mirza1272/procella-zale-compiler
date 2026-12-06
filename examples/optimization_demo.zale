@@ -1,0 +1,29 @@
+// Example 4: Demonstrates constant folding/propagation, copy propagation,
+// CSE, dead code, unreachable code, strength reduction, and loop hoisting.
+
+FUNC INT double_val(INT n) {
+    RETURN n * 2;
+    PRINT(999);  // unreachable after RETURN
+}
+
+START {
+    INT a = 2 + 3 * 4;
+    INT b = a + 1;
+    INT unused = 100;
+
+    INT x;
+    INPUT(x);
+    INT y = x;
+    INT cse_val = (y + 1) * (y + 1);
+    INT alg_val = (x + 0) * 1;
+    INT dbl = double_val(alg_val);
+
+    INT i = 0;
+    INT sum = 0;
+    WHILE (i < 3) {
+        sum += (x + 5) + i;
+        i = i + 1;
+    }
+
+    PRINT(b, cse_val, dbl, sum);
+}

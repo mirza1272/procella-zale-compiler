@@ -1,0 +1,10 @@
+START {
+    INT bad_num = 12abc;
+    FLOAT bad_flt = 12.xyz;
+    FLOAT bad_dot = 1.2.3;
+    CHAR empty_c = '';
+    CHAR long_c = 'ab';
+    INT x = 5 @ 2;
+    STRING s = "unterminated
+    /* unterminated comment
+}

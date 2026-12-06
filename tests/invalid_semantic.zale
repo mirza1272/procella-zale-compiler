@@ -1,0 +1,17 @@
+FUNC INT bad_ret(INT a) {
+    RETURN "wrong";
+}
+
+START {
+    INT x = 10;
+    INT x = 20;          // redeclared variable
+    y = 5;               // undeclared variable
+    INT z = "hello";     // type mismatch
+    INT arr[2] = {1, 2};
+    arr["bad"] = 3;      // non-INT array index
+    IF (x) {             // non-BOOL condition
+        PRINT(x);
+    }
+    BREAK;               // BREAK outside loop or SWITCH
+    INT r = bad_ret(1, 2); // wrong argument count
+}

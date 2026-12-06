@@ -1,0 +1,43 @@
+// Example 1: Data types, operators, comments, I/O, IF-ELSE, nested IF, and SWITCH-CASE
+
+/*
+   This Zale program demonstrates variables, expressions,
+   conditional statements, and switch-case selection.
+*/
+
+START {
+    INT age;
+    INT bonus = 5;
+    FLOAT gpa = 3.75;
+    CHAR grade = 'A';
+    STRING student = "Sara";
+    BOOL active = TRUE;
+
+    INPUT(age);
+    age += 0;
+
+    INT total = (age + bonus) * 2 - 1;
+    INT remainder = total % 3;
+    PRINT("Student: ", student, " GPA: ", gpa, " Rem: ", remainder);
+
+    IF (active AND NOT (age < 18)) {
+        IF (gpa >= 3.5) {
+            PRINT("Eligible for Honors");
+        } ELSE {
+            PRINT("Eligible");
+        }
+    } ELSE {
+        PRINT("Not Eligible");
+    }
+
+    SWITCH (grade) {
+        CASE 'A':
+            PRINT("Excellent");
+            BREAK;
+        CASE 'B':
+            PRINT("Good");
+            BREAK;
+        DEFAULT:
+            PRINT("Pass");
+    }
+}

@@ -1,0 +1,21 @@
+// Sample user program demonstrating functions, loops, conditions, and output
+
+FUNC INT square(INT n) {
+    RETURN n * n;
+}
+
+START {
+    INT base = 3 + 2;
+    INT total = 0;
+
+    FOR (INT i = 1; i <= 3; i = i + 1) {
+        total += square(i);
+    }
+
+    IF (total > 10) {
+        PRINT("Square of base:", square(base));
+        PRINT("Total:", total);
+    } ELSE {
+        PRINT("Small total:", total);
+    }
+}

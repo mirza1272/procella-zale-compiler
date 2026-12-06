@@ -1,0 +1,35 @@
+// Example 2: Functions, arrays, FOR, WHILE, and DO-WHILE loops
+
+FUNC INT sum_array(INT arr[], INT size) {
+    INT total = 0;
+    FOR (INT i = 0; i < size; i = i + 1) {
+        total += arr[i];
+    }
+    RETURN total;
+}
+
+FUNC VOID show_countdown(INT start_val) {
+    WHILE (start_val > 0) {
+        PRINT(start_val);
+        start_val -= 1;
+    }
+    RETURN;
+}
+
+START {
+    INT numbers[3] = {10, 20, 30};
+    INT extra[2];
+    extra[0] = 5;
+    extra[1] = 15;
+
+    INT result = sum_array(numbers, 3);
+    PRINT("Sum: ", result);
+
+    show_countdown(3);
+
+    INT step = 1;
+    DO {
+        PRINT("Step: ", step);
+        step = step + 1;
+    } WHILE (step <= 2);
+}

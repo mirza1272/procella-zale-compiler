@@ -1,0 +1,24 @@
+// Example 3: Function overloading, operator polymorphism, type conversion, and scopes
+
+FUNC INT add(INT a, INT b) {
+    RETURN a + b;
+}
+
+FUNC FLOAT add(FLOAT a, FLOAT b) {
+    RETURN a + b;
+}
+
+START {
+    INT x = 4;
+    FLOAT y = x + 2.5;  // INT -> FLOAT widening + overloaded '+'
+    INT s1 = add(x, 6);
+    FLOAT s2 = add(y, 1.5);
+    INT dup = (x + 1) * (x + 1);
+
+    {
+        INT x = 99;  // inner scope shadowing
+        PRINT(x);
+    }
+
+    PRINT(s1, s2, dup);
+}

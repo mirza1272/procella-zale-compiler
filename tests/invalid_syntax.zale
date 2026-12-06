@@ -1,0 +1,10 @@
+START {
+    INT x = 10
+    IF x > 5) {
+        PRINT(x);
+    }
+    SWITCH (x) {
+        CASE 10
+            PRINT("Ten");
+    }
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procella 30-Min Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--panel:#fffdf8;--ink:#1d1b16;--muted:#6b6457;--line:#e2dccf;--accent:#c2410c;--soft:#fde7d9;--ok:#15803d;--okbg:#dcfce7;--code:#1f1d1a;--codeink:#efe9dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--panel:#1e1b16;--ink:#efe9dc;--muted:#a39a8a;--line:#34302a;--accent:#fb923c;--soft:#3a2516;--ok:#4ade80;--okbg:#14301f;--code:#0f0e0c}}
+:root[data-theme="dark"]{--bg:#15130f;--panel:#1e1b16;--ink:#efe9dc;--muted:#a39a8a;--line:#34302a;--accent:#fb923c;--soft:#3a2516;--ok:#4ade80;--okbg:#14301f;--code:#0f0e0c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(1.6rem,5vw,2.3rem)}
+h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+code,pre{font-family:"JetBrains Mono",monospace;font-size:.85em}
+pre{background:var(--code);color:var(--codeink);padding:12px 14px;border-radius:10px;overflow:auto;margin:10px 0;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 12px}
+.sub{color:var(--muted);margin:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--accent);transition:width .3s}
+.dots{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.dots button{font:600 .75rem "IBM Plex Sans",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:3px 10px;cursor:pointer}
+.dots button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots button.done{border-color:var(--ok);color:var(--ok)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.time{display:inline-block;font-size:.8rem;font-weight:600;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.label{font-size:.8rem;font-weight:600;color:var(--muted);margin:16px 0 4px}
+.say{background:var(--okbg);border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin-top:14px}
+.say b{color:var(--ok)}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.85rem;background:var(--bg)}
+.flow i{color:var(--muted);font-style:normal}
+.flow .p{border-color:var(--accent);color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.8rem}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:8px 0 40px}
+.btn{font:600 1rem "IBM Plex Sans",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.dots button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#theme{float:right;padding:4px 10px;font-size:.8rem}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <button class="btn" id="theme" aria-label="Toggle dark mode">◐</button>
+  <h1>Procella Compiler: 30 minute viva guide</h1>
+  <p class="sub">9 steps, in order. Har step ka time diya hai. Parho, phir green box wali line zor se bolo, phir <b>Next</b> dabao.</p>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="dots" id="dots"></div>
+</div></div>
+
+<main class="wrap">
+  <div id="stepBox" aria-live="polite"></div>
+  <div class="nav">
+    <button class="btn" id="prev">← Back</button>
+    <button class="btn primary" id="next">Next →</button>
+  </div>
+</main>
+
+<script>
+const STEPS=[
+{t:"0–3 min",n:"Big picture",h:`
+<h2>1. Compiler kya hai, aur hamara project kya karta hai?</h2>
+<p><b>Compiler</b> ek program hai jo ek language ka code doosri language (machine instructions) mein translate karta hai, aur raste mein errors pakarta hai.</p>
+<p>Hamara compiler <b>Procella</b> hai, jo hamari banai hui language <b>Zale</b> ko compile karta hai. Pure Python mein, koi external library nahi.</p>
+<div class="label">7 phases, ek line mein (yaad karo)</div>
+<div class="flow"><span>Source code</span><i>→</i><span class="p">Lexer</span><i>→</i><span>tokens</span><i>→</i><span class="p">Parser</span><i>→</i><span>structure</span><i>→</i><span class="p">Semantic</span><i>→</i><span>AST + symbol table</span><i>→</i><span class="p">TAC</span><i>→</i><span class="p">Optimizer</span><i>→</i><span class="p">Codegen</span><i>→</i><span>machine code</span><i>→</i><span>Simulator → output</span></div>
+<p>Phase 1 in sab se pehle language ke <b>rules</b> banata hai (keywords + grammar).</p>
+<div class="label">Asaan misaal</div>
+<p>Jaise English sentence check karte ho: pehle <b>words</b> pehchante ho (lexer), phir <b>grammar</b> dekhte ho (parser), phir <b>meaning</b> sahi hai ya nahi (semantic), phir translate karte ho.</p>
+<div class="say"><b>Viva mein bolo:</b> "Har phase ka output agle phase ka input hai. Symbol table sab phases share karte hain, aur jis phase mein error aaye, compilation wahin ruk jati hai."</div>`},
+
+{t:"3–5 min",n:"Phase 1",h:`
+<h2>2. Phase 1: Language Specification & Grammar</h2>
+<p>Code compile karne se pehle language ke rules decide kiye:</p>
+<ul>
+<li><b>25 keywords</b>, sab UPPERCASE: <code>START FUNC INT IF ELSE WHILE FOR PRINT INPUT RETURN</code>…</li>
+<li><b>Data types:</b> INT, FLOAT, CHAR, STRING, BOOL (+ VOID functions ke liye)</li>
+<li>Har statement <code>;</code> pe khatam hoti hai, blocks <code>{ }</code> mein hote hain</li>
+<li><b>BNF grammar</b> likhi: kaunsa statement kaise banta hai</li>
+</ul>
+<pre>START {
+    INT x = 5;
+    PRINT(x);
+}</pre>
+<div class="label">Do important concepts</div>
+<ul>
+<li><b>Type-2 (Context-Free) grammar:</b> har rule ke left side pe ek hi non-terminal hai (A → α). Regular (Type-3) nahi ho sakti kyunki nesting <code>{ { } }</code> ke liye stack chahiye.</li>
+<li><b>Ambiguity ka hal:</b> precedence ke liye grammar ke alag levels (<code>*</code> pehle, <code>+</code> baad mein). Dangling-else ke liye har IF/ELSE ke saath <code>{ }</code> zaroori kar diye.</li>
+</ul>
+<div class="say"><b>Viva mein bolo:</b> "Phase 1 rulebook hai. Phase 2 inhi keywords ko use karta hai aur Phase 3 isi grammar ko follow karta hai."</div>`},
+
+{t:"5–9 min",n:"Phase 2 Lexer",h:`
+<h2>3. Phase 2: Lexical Analysis (Scanner)</h2>
+<p><b>Kaam:</b> code ke characters padh kar unhe <b>tokens</b> (words) mein todna. Spaces aur comments hata deta hai.</p>
+<div class="label">Example: <code>INT base = 3 + 2;</code> ban jata hai</div>
+<table><tr><th>Lexeme (text)</th><th>Token type</th></tr>
+<tr><td><code>INT</code></td><td>KEYWORD</td></tr><tr><td><code>base</code></td><td>ID</td></tr>
+<tr><td><code>=</code></td><td>ASSIGN_OP</td></tr><tr><td><code>3</code></td><td>INT_LIT</td></tr>
+<tr><td><code>+</code></td><td>ARITH_OP</td></tr><tr><td><code>2</code></td><td>INT_LIT</td></tr><tr><td><code>;</code></td><td>DELIMITER</td></tr></table>
+<div class="label">Kaise kaam karta hai</div>
+<ul>
+<li><b>Regex</b> pattern batata hai (number = <code>[0-9]+</code>), <b>FSM</b> (state machine) asal mein scan karta hai</li>
+<li><b>Keyword ya ID?</b> Poora word padho, keyword table mein dhundo. Mil gaya to KEYWORD, warna ID</li>
+<li><b>Two-buffer input:</b> file 64-character ke chunks mein padhi jati hai (fast)</li>
+<li>Har token ke saath <b>line number</b> save hota hai, taake error mein line bata sakein</li>
+</ul>
+<div class="label">Lexical errors</div>
+<p><code>12abc</code> (malformed number) · <code>@</code> (invalid character) · <code>"hello</code> (string band nahi hui)</p>
+<div class="say"><b>Viva mein bolo:</b> "Lexeme asal text hai jaise <code>42</code>. Token us ki category hai, jaise INT_LIT 42. Pattern woh rule hai jo batata hai kya match hoga."</div>`},
+
+{t:"9–14 min",n:"Phase 3 Parser",h:`
+<h2>4. Phase 3: Syntax Analysis (Parser)</h2>
+<p><b>Kaam:</b> check karna ke tokens <b>grammar ke sahi order</b> mein hain. Words sahi hon phir bhi order ghalat ho sakta hai.</p>
+<pre>INT x = ;      ← Syntax error: "Expected expression, found ';'"</pre>
+<div class="label">Main parser: Recursive Descent</div>
+<ul><li>Har grammar rule ka ek function hai: <code>parse_if()</code>, <code>parse_for()</code>…</li>
+<li>Error aaye to <code>;</code> ya <code>}</code> tak skip karke aage parse karta hai, taake ek hi run mein saare errors mil jayein</li></ul>
+<div class="label">Theory ke liye 7 aur parsers bhi banaye</div>
+<table><tr><th>Parser</th><th>Ek line</th><th>Result</th></tr>
+<tr><td>LL(1)</td><td>Top-down, FIRST/FOLLOW se table</td><td>0 conflicts</td></tr>
+<tr><td>Operator Precedence</td><td>Operators ki priority se shift/reduce</td><td>expressions</td></tr>
+<tr><td>LR(0)</td><td>Bottom-up, bina lookahead</td><td>3 conflicts</td></tr>
+<tr><td>SLR(1)</td><td>LR(0) + FOLLOW set</td><td>0 conflicts</td></tr>
+<tr><td>CLR(1)</td><td>Har item ka exact lookahead</td><td>78 states (sab se bara)</td></tr>
+<tr><td>LALR(1)</td><td>CLR ki same-core states merge</td><td>37 states, 0 conflicts</td></tr></table>
+<details><summary>FIRST / FOLLOW kya hai? (click)</summary><p><b>FIRST(A)</b>: woh terminals jin se A shuru ho sakta hai. <b>FOLLOW(A)</b>: woh terminals jo A ke foran baad aa sakte hain. LL(1) table inhi se banti hai.</p></details>
+<details><summary>LL(1) ke liye grammar kyun badli? (click)</summary><p><b>Left recursion</b> (<code>E → E + T</code>) top-down parser ko infinite loop mein daal deti hai, is liye usay <code>E → T E'</code>, <code>E' → + T E' | ε</code> kiya. <b>Left factoring</b> se common shuruaat ek jagah ki.</p></details>
+<div class="say"><b>Viva mein bolo:</b> "Top-down parsers predict karte hain, bottom-up reduce karte hain. LALR mein CLR jitni power hai lekin SLR jitni kam states, isi liye yacc/bison LALR use karte hain."</div>`},
+
+{t:"14–18 min",n:"Phase 4 Semantic",h:`
+<h2>5. Phase 4: Semantic Analysis</h2>
+<p><b>Kaam:</b> <b>meaning</b> check karna. Grammar sahi ho sakti hai phir bhi meaning ghalat:</p>
+<pre>INT x = "hi";   ← grammar theek, lekin STRING ko INT mein nahi daal sakte</pre>
+<div class="label">Is phase mein 3 cheezein hoti hain</div>
+<ul>
+<li><b>AST banta hai:</b> program ka tree, sirf zaroori cheezon ke saath (operator aur operands)</li>
+<li><b>Symbol table:</b> har variable ka naam, type aur scope. Ye scopes ka <b>stack</b> hai: FUNC, START, FOR ya kisi block mein ghuso to push, nikalo to pop. Dhundte waqt andar se bahar ki taraf search hoti hai.</li>
+<li><b>Checks:</b> variable declare hua? dobara declare to nahi hua? types match karte hain? IF ki condition BOOL hai? BREAK loop ke andar hai?</li>
+</ul>
+<div class="label">Do khaas features</div>
+<ul>
+<li><b>Type conversion:</b> INT → FLOAT allowed (data loss nahi), FLOAT → INT reject</li>
+<li><b>Function overloading:</b> <code>add(INT,INT)</code> aur <code>add(FLOAT,FLOAT)</code> alag functions hain. Aage ye <code>add_INT_INT</code> aur <code>add_FLOAT_FLOAT</code> ban jate hain.</li>
+</ul>
+<details><summary>DAG aur SDT kya hai? (click)</summary><p><b>DAG:</b> AST jis mein same hissa share hota hai. <code>(x+1)*(x+1)</code> mein <code>x+1</code> ek hi baar, 7 ki jagah 4 nodes. <b>S-attributed:</b> values neeche se upar (bachon se parent). <b>L-attributed:</b> values upar se neeche/left se right bhi (jaise declared type).</p></details>
+<div class="say"><b>Viva mein bolo:</b> "Syntax form check karta hai, semantic meaning. Symbol table yahan bharti hai aur aage ke phases isi ko use karte hain."</div>`},
+
+{t:"18–21 min",n:"Phase 5 TAC",h:`
+<h2>6. Phase 5: Intermediate Code (Three-Address Code)</h2>
+<p><b>Kaam:</b> tree ko <b>seedhi list</b> mein badalna, jahan har line mein zyada se zyada ek operator ho: <code>x = y op z</code>.</p>
+<div class="label">Expression</div>
+<pre>a = b + c * d        →      t1 = c * d
+                            t2 = b + t1
+                            a  = t2</pre>
+<p><code>t1, t2</code> temporaries hain (beech ke results).</p>
+<div class="label">Loop: <code>FOR (INT i = 1; i &lt;= 3; i = i + 1)</code></div>
+<pre>  i = 1
+L1:
+  t3 = i &lt;= 3
+  IF_FALSE t3 GOTO L2     ← condition false? loop se bahar
+  ...body...
+  i = i + 1
+  GOTO L1                 ← wapas upar
+L2:</pre>
+<p>Functions: <code>FUNC_BEGIN</code>, <code>PARAM</code>, <code>ARG</code>, <code>CALL</code>, <code>RETURN</code>. Input/output: <code>READ</code>, <code>PRINT</code>.</p>
+<div class="say"><b>Viva mein bolo:</b> "TAC machine-independent hai. Ye front end (Zale language) aur back end (target machine) ke beech ka bridge hai. Is pe optimization karna asaan hai."</div>`},
+
+{t:"21–25 min",n:"Phase 6 Optimize",h:`
+<h2>7. Phase 6: Code Optimization</h2>
+<p><b>Kaam:</b> code ko <b>chhota aur tez</b> banana, lekin output <b>bilkul same</b> rehna chahiye.</p>
+<p>Pehle TAC ko <b>basic blocks</b> mein toda jata hai (seedha code: ek entry, ek exit), phir un se <b>CFG</b> (control-flow graph) banta hai.</p>
+<table><tr><th>Technique</th><th>Before</th><th>After</th></tr>
+<tr><td>Constant folding</td><td><code>t = 3 * 4</code></td><td><code>t = 12</code></td></tr>
+<tr><td>Constant propagation</td><td><code>a = 14; b = a + 1</code></td><td><code>b = 15</code></td></tr>
+<tr><td>Copy propagation</td><td><code>y = x; t = y + 1</code></td><td><code>t = x + 1</code></td></tr>
+<tr><td>CSE (common subexpression)</td><td><code>t5 = y+1; t6 = y+1</code></td><td>sirf <code>t5</code>, dobara use</td></tr>
+<tr><td>Loop-invariant motion</td><td>loop ke andar <code>x + 5</code></td><td>loop se pehle, sirf 1 baar</td></tr>
+<tr><td>Dead code</td><td><code>unused = 100</code> (kabhi use nahi)</td><td>delete</td></tr>
+<tr><td>Unreachable code</td><td><code>RETURN</code> ke baad <code>PRINT 999</code></td><td>delete</td></tr>
+<tr><td>Strength reduction</td><td><code>n * 2</code> (MUL mehenga)</td><td><code>n + n</code> (ADD sasta)</td></tr></table>
+<p><b>Result</b> (optimization_demo.zale): <b>43 → 32</b> instructions, cost <b>136 → 90</b>, output same <code>[15, 25, 8, 30]</code>.</p>
+<div class="say"><b>Viva mein bolo:</b> "Local optimizations ek block ke andar hoti hain, global optimizations CFG pe poore function mein. Tests dono versions chala kar check karte hain ke output same hai."</div>`},
+
+{t:"25–28 min",n:"Phase 7 Codegen",h:`
+<h2>8. Phase 7: Target Code Generation</h2>
+<p><b>Kaam:</b> TAC ko ek simple machine ke instructions mein badalna. Is machine mein sirf <b>4 registers (R0–R3)</b> hain.</p>
+<pre>t1 = n * n       →     LOAD_MEM R0, n      ; cost 2
+                       MUL R1, R0, R0      ; cost 3
+                       STORE t1, R1        ; cost 2</pre>
+<ul>
+<li><b>Cost model:</b> LOAD_IMM 1, LOAD_MEM 2, ADD 1, MUL 3, DIV 4. Total cost se pata chalta hai code kitna acha hai.</li>
+<li><b>Register allocation:</b> free register do. Sab bhare hon to sab se purane wale ko memory mein save karo (<b>spill</b>).</li>
+<li>Jump/CALL se pehle badle hue registers memory mein save hote hain, taake value lost na ho.</li>
+<li>Aakhir mein <b>simulator</b> ye instructions chala kar output print karta hai.</li>
+</ul>
+<div class="say"><b>Viva mein bolo:</b> "Phase 6 aur 7 back end hain, target machine pe depend karte hain. Machine badlo to sirf ye hissa badalna parega."</div>`},
+
+{t:"28–30 min",n:"Final revision",h:`
+<h2>9. Final revision (2 min)</h2>
+<div class="label">Demo command (viva se pehle ek baar chala lo)</div>
+<pre>python main.py examples/my_program.zale</pre>
+<p>Output: <code>25</code> aur <code>14</code>. Hand check: square(5) = 25, aur 1² + 2² + 3² = 14 ✓</p>
+<div class="label">Kaunsa error kis phase mein?</div>
+<table><tr><th>Code</th><th>Phase</th></tr>
+<tr><td><code>INT x = 12abc;</code></td><td>2 Lexical</td></tr>
+<tr><td><code>INT x = ;</code></td><td>3 Syntax</td></tr>
+<tr><td><code>INT x = "hi";</code> / undeclared variable</td><td>4 Semantic</td></tr></table>
+<div class="label">"Aap ne kya seekha?" (ye zaroor poocha jayega)</div>
+<div class="say">"Har phase meaning ka ek level sambhalta hai: characters → words (lexer) → sentences (parser) → meaning (semantic) → simple instructions (TAC) → better instructions (optimizer) → machine code (codegen). Har phase ka output agle ka input hai, symbol table un ko jorti hai, aur error sab se pehle us phase mein pakra jata hai jo use dekh sakta hai."</div>
+<p style="margin-top:18px;font-weight:600">Done ✓ Best of luck!</p>`}
+];
+const $=s=>document.querySelector(s);
+let i=0;
+function draw(){
+  const s=STEPS[i];
+  $("#stepBox").innerHTML=`<article class="step"><span class="time">⏱ ${s.t} · Step ${i+1} of ${STEPS.length}</span>${s.h}</article>`;
+  $("#fill").style.width=((i+1)/STEPS.length*100)+"%";
+  $("#dots").innerHTML=STEPS.map((x,j)=>`<button class="${j===i?"on":j<i?"done":""}" data-j="${j}" aria-label="Step ${j+1}: ${x.n}">${j+1}. ${x.n}</button>`).join("");
+  document.querySelectorAll("#dots button").forEach(b=>b.onclick=()=>{i=+b.dataset.j;draw()});
+  $("#prev").disabled=i===0;
+  $("#next").textContent=i===STEPS.length-1?"Done ✓":"Next →";
+  $("#next").disabled=i===STEPS.length-1;
+  try{localStorage.setItem("pv-step",i)}catch(e){}
+}
+$("#prev").onclick=()=>{if(i>0){i--;draw();scrollTo(0,0)}};
+$("#next").onclick=()=>{if(i<STEPS.length-1){i++;draw();scrollTo(0,0)}};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()});
+try{const v=+localStorage.getItem("pv-step");if(v>=0&&v<STEPS.length)i=v}catch(e){}
+try{const t=localStorage.getItem("pv-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+$("#theme").onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark";try{localStorage.setItem("pv-theme",d.dataset.theme)}catch(e){}};
+draw();
+</script>
+</body>
+</html>
