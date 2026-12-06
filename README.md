@@ -38,7 +38,7 @@ Zale uses readable **uppercase keywords** (`START`, `FUNC`, `INT`, `IF`, `WHILE`
 ## Folder Structure
 
 ```text
-Zale-Compiler-/
+procella-zale-compiler/
 ├── main.py                  # Entry point: runs all 7 compiler phases end-to-end
 ├── phase1/                  # Language spec: keywords, types/operators, BNF grammar, consistency check
 ├── phase2/                  # Lexer: regex patterns, two-buffer input, FSM scanner
@@ -64,8 +64,8 @@ Zale-Compiler-/
    ```
 2. Clone the repository and enter it. No `pip install` or virtual environment is required:
    ```bash
-   git clone https://github.com/mirza1272/Zale-Compiler-.git
-   cd Zale-Compiler-
+   git clone https://github.com/mirza1272/procella-zale-compiler.git
+   cd procella-zale-compiler
    ```
 
 ---
